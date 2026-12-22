@@ -1,0 +1,6 @@
+settings.gradle.kts, build.gradle.kts, gradle.properties
+gradle/wrapper/gradle-wrapper.properties
+app/build.gradle.kts, app/proguard-rules.pro
+app/src/main/AndroidManifest.xml
+app/src/main/res/values/themes.xml
+Все .kt в app/src/main/java/dev/veil/penance/
