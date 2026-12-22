@@ -7,18 +7,21 @@ import android.graphics.BitmapFactory
 
 object Sprites {
     private lateinit var assets: AssetManager
+    private var files: List<String> = emptyList()
     private val cache = HashMap<String, Bitmap?>()
-    private val list = HashMap<String, String>()
+    private val resolved = HashMap<String, String?>()
 
     fun init(c: Context) {
         assets = c.assets
         cache.clear()
-        list.clear()
-        runCatching {
-            for (n in assets.list("") ?: emptyArray()) {
-                list[n.substringBeforeLast('.').lowercase()] = n
-            }
-        }
+        resolved.clear()
+        files = runCatching { assets.list("")?.filter { isImage(it) } ?: emptyList() }
+            .getOrDefault(emptyList())
+    }
+
+    private fun isImage(n: String): Boolean {
+        val e = n.substringAfterLast('.', "").lowercase()
+        return e == "png" || e == "webp" || e == "jpg" || e == "jpeg"
     }
 
     fun get(key: String): Bitmap? {
@@ -29,17 +32,19 @@ object Sprites {
     }
 
     private fun load(key: String): Bitmap? {
-        val name = SpriteMap.find(key)
-            ?: list[key.lowercase()]
-            ?: list.entries.firstOrNull { it.key.startsWith(key.lowercase().take(4)) }?.value
-            ?: return null
-        val raw = runCatching { assets.open(name).use { BitmapFactory.decodeStream(it) } }.getOrNull() ?: return null
+        if (files.isEmpty()) return null
+        val name = if (resolved.containsKey(key)) resolved[key]
+        else SpriteMap.resolve(key, files).also { resolved[key] = it } ?: return null
+        val raw = runCatching {
+            assets.open(name).use { BitmapFactory.decodeStream(it) }
+        }.getOrNull() ?: return null
         return runCatching { keyOut(raw) }.getOrDefault(raw)
     }
 
     private fun keyOut(src: Bitmap): Bitmap {
         val w = src.width
         val h = src.height
+        if (w < 3 || h < 3) return src
         val px = IntArray(w * h)
         src.getPixels(px, 0, w, 0, 0, w, h)
         val bg = px[0]
@@ -48,8 +53,14 @@ object Sprites {
         val bb = bg and 0xFF
         val stack = ArrayDeque<Int>()
         val done = BooleanArray(w * h)
-        for (x in 0 until w) { stack.add(x); stack.add((h - 1) * w + x) }
-        for (y in 0 until h) { stack.add(y * w); stack.add(y * w + w - 1) }
+        for (x in 0 until w) {
+            stack.addLast(x)
+            stack.addLast((h - 1) * w + x)
+        }
+        for (y in 0 until h) {
+            stack.addLast(y * w)
+            stack.addLast(y * w + w - 1)
+        }
         while (stack.isNotEmpty()) {
             val i = stack.removeLast()
             if (i < 0 || i >= w * h || done[i]) continue
@@ -61,10 +72,10 @@ object Sprites {
             done[i] = true
             px[i] = 0
             val x = i % w
-            if (x > 0) stack.add(i - 1)
-            if (x < w - 1) stack.add(i + 1)
-            if (i >= w) stack.add(i - w)
-            if (i < w * (h - 1)) stack.add(i + w)
+            if (x > 0) stack.addLast(i - 1)
+            if (x < w - 1) stack.addLast(i + 1)
+            if (i >= w) stack.addLast(i - w)
+            if (i < w * (h - 1)) stack.addLast(i + w)
         }
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         out.setPixels(px, 0, w, 0, 0, w, h)
