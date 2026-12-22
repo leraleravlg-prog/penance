@@ -1,45 +1,136 @@
 package dev.veil.penance
 
-/** Соответствие логических ключей и имён файлов в assets. */
+/**
+ * Распознаватель имён. Файл может называться как угодно:
+ * "b_1 (1).png", "ChatGPT 22 дек, босс 1.webp", "B 1 копия.PNG" — всё сведётся к ключу.
+ */
 object SpriteMap {
-    val map: Map<String, String> = mapOf(
-        "p_idle" to "p_idle.png", "p_sheet" to "p_sheet.png",
-        "p_parry" to "p_parry.png", "p_guard" to "p_guard.png",
-        "p_stage2" to "p_stage2.png", "p_stage3" to "p_stage3.png",
-        "w_claw" to "w_claw.png", "w_katana" to "w_katana.png",
-        "w_ehammer" to "w_ehammer.png", "w_thirteen" to "w_thirteen.png",
-        "e_checkpoint" to "e_checkpoint.png", "e_forge" to "e_forge.png",
-        "e_crawler" to "e_crawler.png", "e_warden" to "e_warden.png",
-        "e_leech" to "e_leech.png", "e_censer" to "e_censer.png",
-        "e_cantor" to "e_cantor.png", "e_spitter" to "e_spitter.png",
-        "e_nailwalker" to "e_nailwalker.png", "e_weeper" to "e_weeper.png",
-        "e_hauler" to "e_hauler.png", "e_hanger" to "e_hanger.png",
-        "e_communicant" to "e_communicant.png", "e_chorister" to "e_chorister.png",
-        "e_examiner" to "e_examiner.png", "e_collector" to "e_collector.png",
-        "e_chaplain" to "e_chaplain.png", "e_bellringer" to "e_bellringer.png",
-        "e_smoker" to "e_smoker.png", "e_seamstress" to "e_seamstress.png",
-        "e_mummy" to "e_mummy.png", "e_wailer" to "e_wailer.png",
-        "e_ashurn" to "e_ashurn.png", "e_deacon" to "e_deacon.png",
-        "b_1" to "b_1.png", "b_2" to "b_2.png", "b_3" to "b_3.png",
-        "b_4" to "b_4.png", "b_5" to "b_5.png", "b_6" to "b_6.png",
-        "b_7" to "b_7.png", "b_8" to "b_8.png", "b_9" to "b_9.png",
-        "b_a" to "b_a.png", "b_b" to "b_b.png", "b_c" to "b_c.png",
-        "h_hp" to "h_hp.png", "h_energy" to "h_energy.png",
-        "bg_porch" to "bg_porch.png", "bg_armory" to "bg_armory.png",
-        "bg_choir" to "bg_choir.png", "bg_meat" to "bg_meat.png",
-        "bg_tower" to "bg_tower.png", "bg_cells" to "bg_cells.png",
-        "bg_remelt" to "bg_remelt.png", "bg_heart" to "bg_heart.png",
-        "bg_void" to "bg_void.png", "bg_firstblade" to "bg_firstblade.png",
-        "bg_thirteen" to "bg_thirteen.png", "menu_bg" to "menu_bg.png"
+
+    private val keys = listOf(
+        "p_idle", "p_sheet", "p_parry", "p_guard", "p_stage2", "p_stage3",
+        "w_claw", "w_katana", "w_ehammer", "w_thirteen",
+        "e_checkpoint", "e_forge",
+        "e_crawler", "e_warden", "e_leech", "e_censer", "e_cantor", "e_spitter",
+        "e_nailwalker", "e_weeper", "e_hauler", "e_hanger", "e_communicant",
+        "e_chorister", "e_examiner", "e_collector", "e_chaplain", "e_bellringer",
+        "e_smoker", "e_seamstress", "e_mummy", "e_wailer", "e_ashurn", "e_deacon",
+        "b_1", "b_2", "b_3", "b_4", "b_5", "b_6",
+        "b_7", "b_8", "b_9", "b_a", "b_b", "b_c",
+        "h_hp", "h_energy",
+        "bg_porch", "bg_armory", "bg_choir", "bg_meat", "bg_tower", "bg_cells",
+        "bg_remelt", "bg_heart", "bg_void", "bg_firstblade", "bg_thirteen",
+        "menu_bg"
     )
+
+    private val hints: Map<String, List<String>> = mapOf(
+        "p_idle" to listOf("геро", "игрок", "монахиня", "стойка", "idle", "player"),
+        "p_sheet" to listOf("удар", "замах", "атака", "sheet", "attack"),
+        "p_parry" to listOf("парир", "исповедь", "parry"),
+        "p_guard" to listOf("защит", "блок", "guard"),
+        "p_stage2" to listOf("стадия2", "стадия 2", "stage2", "латы", "нимб"),
+        "p_stage3" to listOf("стадия3", "стадия 3", "stage3", "невеста"),
+        "w_claw" to listOf("коготь", "когти", "claw"),
+        "w_katana" to listOf("катана", "katana"),
+        "w_ehammer" to listOf("молот", "hammer"),
+        "w_thirteen" to listOf("тринадцат", "thirteen"),
+        "e_checkpoint" to listOf("терминал", "чекпоинт", "checkpoint"),
+        "e_forge" to listOf("наковальня", "кузня", "forge"),
+        "e_crawler" to listOf("ползун", "crawler"),
+        "e_warden" to listOf("палач", "тюремщик", "warden"),
+        "e_leech" to listOf("пиявка", "leech"),
+        "e_censer" to listOf("кадило", "censer"),
+        "e_cantor" to listOf("хоровой", "cantor"),
+        "e_spitter" to listOf("плевун", "spitter"),
+        "e_nailwalker" to listOf("гвоздеход", "nailwalker"),
+        "e_weeper" to listOf("плакальщица", "weeper"),
+        "e_hauler" to listOf("носильщик", "hauler"),
+        "e_hanger" to listOf("вешатель", "hanger"),
+        "e_communicant" to listOf("причастница", "communicant"),
+        "e_chorister" to listOf("хористка", "chorister"),
+        "e_examiner" to listOf("дознаватель", "examiner"),
+        "e_collector" to listOf("сборщица", "collector"),
+        "e_chaplain" to listOf("капеллан", "chaplain"),
+        "e_bellringer" to listOf("звонарь", "bellringer"),
+        "e_smoker" to listOf("дымарь", "smoker"),
+        "e_seamstress" to listOf("швея", "seamstress"),
+        "e_mummy" to listOf("мумия", "mummy"),
+        "e_wailer" to listOf("вопящая", "wailer"),
+        "e_ashurn" to listOf("пепельница", "ashurn"),
+        "e_deacon" to listOf("дьякон", "deacon"),
+        "h_hp" to listOf("жизн", "хп", "hp", "полоса жизни"),
+        "h_energy" to listOf("энерг", "energy"),
+        "bg_porch" to listOf("притвор", "porch"),
+        "bg_armory" to listOf("арсенал", "armory"),
+        "bg_choir" to listOf("хор", "choir"),
+        "bg_meat" to listOf("мясо", "meat"),
+        "bg_tower" to listOf("колокольн", "tower"),
+        "bg_cells" to listOf("палат", "cells"),
+        "bg_remelt" to listOf("переплав", "remelt"),
+        "bg_heart" to listOf("сердце", "heart"),
+        "bg_void" to listOf("пустот", "void"),
+        "bg_firstblade" to listOf("первый клинок", "firstblade"),
+        "bg_thirteen" to listOf("тринадцатый придел", "thirteen"),
+        "menu_bg" to listOf("меню", "титул", "menu")
+    )
+
+    private val cyr = mapOf(
+        'а' to "a", 'б' to "b", 'в' to "v", 'г' to "g", 'д' to "d", 'е' to "e",
+        'ё' to "e", 'ж' to "zh", 'з' to "z", 'и' to "i", 'й' to "i", 'к' to "k",
+        'л' to "l", 'м' to "m", 'н' to "n", 'о' to "o", 'п' to "p", 'р' to "r",
+        'с' to "s", 'т' to "t", 'у' to "u", 'ф' to "f", 'х' to "h", 'ц' to "c",
+        'ч' to "ch", 'ш' to "sh", 'щ' to "sch", 'ъ' to "", 'ы' to "y", 'ь' to "",
+        'э' to "e", 'ю' to "yu", 'я' to "ya"
+    )
+
+    private fun norm(s: String): String {
+        val sb = StringBuilder()
+        for (ch in s.lowercase()) {
+            val lat = cyr[ch]
+            if (lat != null) sb.append(lat)
+            else if (ch in 'a'..'z' || ch in '0'..'9') sb.append(ch)
+        }
+        return sb.toString()
+    }
+
+    private fun score(key: String, file: String): Int {
+        val kn = norm(key)
+        val fn = norm(file.substringBeforeLast('.'))
+        if (kn.isEmpty() || fn.isEmpty()) return 0
+        var s = 0
+        if (fn == kn) s += 1000
+        if (fn.startsWith(kn) || kn.startsWith(fn)) s += 480
+        if (fn.contains(kn)) s += 420
+        if (kn.endsWith(fn) || fn.endsWith(kn)) s += 320
+        val tokens = key.split('_').filter { it.length > 2 }
+        if (tokens.isNotEmpty() && tokens.all { fn.contains(it) }) s += 400
+        for (h in hints[key].orEmpty()) if (fn.contains(norm(h))) s += 600
+        if (key.length >= 2 && key[0] == 'b') {
+            val d = key.substring(1)
+            if ((fn.contains("boss") || fn.contains("босс")) && fn.contains(d)) s += 950
+        }
+        return s
+    }
+
+    /** Возвращает реальное имя файла из assets или null. */
+    fun resolve(key: String, files: List<String>): String? {
+        if (key !in keys) return null
+        var best: String? = null
+        var bestScore = 300
+        for (f in files) {
+            val sc = score(key, f)
+            if (sc > bestScore) {
+                bestScore = sc
+                best = f
+            }
+        }
+        return best
+    }
 
     private val zones = arrayOf(
         "bg_porch", "bg_armory", "bg_choir", "bg_meat", "bg_tower",
         "bg_cells", "bg_remelt", "bg_heart", "bg_void", "bg_firstblade",
         "bg_thirteen", "bg_choir", "bg_heart", "bg_void"
     )
-
-    fun find(key: String): String? = map[key]
 
     fun zoneBg(zone: Int): String = zones[zone % zones.size]
 }
