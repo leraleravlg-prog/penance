@@ -137,7 +137,6 @@ class World(private val g: Game) {
         }
 
         cam(dt)
-        if (foes.none { !it2 -> false } ) {}
         if (foes.all { it.dead } && !cleared) {
             cleared = true
             if (room.kind == Kind.BLACKOUT) g.prog.unlocked.add("black_${g.zone}")
