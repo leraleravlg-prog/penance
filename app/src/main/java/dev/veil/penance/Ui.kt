@@ -29,7 +29,7 @@ class Ui(private val g: Game, private val s: Settings) {
         r.bar(c, 12f, 24f, 132f, 8f, p.hp / p.maxHp, 0xFFB03A3A.toInt())
         r.text("${p.hp.toInt()}", 150f, 26f, 0.8f, 0xFFD8C6A0.toInt(), 0)
 
-        if (!g.jamT.let { it > 0f }) {
+        if (g.prog.jamT <= 0f) {
             r.text("ЭН", 12f, 42f, 0.8f, 0xFF6E6455.toInt(), 0)
             r.bar(c, 12f, 48f, 132f, 6f, p.energy / p.energyMax, 0xFF3A8AB0.toInt())
         }
