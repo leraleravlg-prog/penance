@@ -2,6 +2,7 @@ package dev.veil.penance
 
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.RectF
 import android.view.MotionEvent
 import kotlin.math.min
 
@@ -32,13 +33,13 @@ class Renderer {
         c.save()
         c.translate(offX, offY)
         c.scale(scale, scale)
-        val sx = (shake * 2f)
-        if (sx > 0.3f) c.translate((Math.random() * sx - sx / 2f).toFloat(), (Math.random() * sx - sx / 2f).toFloat())
+        if (shake > 0.3f) {
+            c.translate((Math.random() * shake - shake / 2f).toFloat(),
+                (Math.random() * shake - shake / 2f).toFloat())
+        }
     }
 
-    fun end() {
-        c.restore()
-    }
+    fun end() = c.restore()
 
     fun tick(dt: Float) {
         shake = (shake - dt * 20f).coerceAtLeast(0f)
@@ -81,7 +82,7 @@ class Renderer {
 
     fun sprite(key: String, cx: Float, cy: Float, w: Float, h: Float) {
         val b = Sprites.get(key) ?: return
-        c.drawBitmap(b, null, android.graphics.RectF(cx - w / 2f, cy - h, cx + w / 2f, cy), paint)
+        c.drawBitmap(b, null, RectF(cx - w / 2f, cy - h, cx + w / 2f, cy), paint)
     }
 
     fun spriteSq(key: String, cx: Float, cy: Float, size: Float) {
