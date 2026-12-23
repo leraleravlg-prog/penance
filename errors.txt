@@ -1,172 +1,66 @@
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:314:12 Unresolved reference: breachTick
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:9 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:10 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:11 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:19 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:20 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:21 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:31 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:32 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:34 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:35 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:36 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:42 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:44 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:45 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:46 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:52 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:54 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:55 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:56 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:63 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:65 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:104:67 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:9 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:10 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:11 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:15 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:16 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:17 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:19 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:22 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:24 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:27 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:29 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:32 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:34 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:37 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:39 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:42 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:44 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:47 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:49 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:59 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:60 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:65 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:66 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:107:67 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:9 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:10 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:11 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:16 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:17 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:18 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:20 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:23 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:25 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:28 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:30 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:33 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:35 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:38 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:40 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:43 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:45 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:48 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:50 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:60 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:61 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:66 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:67 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:108:68 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:9 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:13 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:14 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:19 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:20 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:21 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:28 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:30 Expecting member declaration
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:201:2 Expecting '}'
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:18:38 Unresolved reference: endingCard
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:99:5 Function 'controls' without a body must be abstract
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:110:30 Function declaration must have a name
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:111:29 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:119:25 'break' and 'continue' are only allowed inside a loop
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:121:35 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:122:24 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:123:29 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:123:34 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:124:32 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:124:38 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:124:43 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:124:49 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:124:54 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:124:64 Unresolved reference: b
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:129:17 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:131:17 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:151:17 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:175:13 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:175:31 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:176:17 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:178:18 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:179:17 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:180:57 Overload resolution ambiguity: 
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:181:16 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:184:2 Modifier 'private' is not applicable to 'local function'
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:185:17 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:187:30 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:189:27 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:200:33 Unresolved reference: g
-e: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:200:47 Unresolved reference: g
-ultBuildOperationRunner.java:195)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
-	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
-	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
-	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
-	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
-	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
-	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
-	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
-	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
-	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
-	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:20)
-	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:141)
-	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:73)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:187)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:120)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:162)
-	at org.gradle.internal.Factories$1.create(Factories.java:31)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:133)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:157)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:126)
-	... 2 more
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:gatherSprites
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugStartupProfile
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processDebugResources
+> Task :app:compressDebugAssets
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
 
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Actors.kt:158:21 Parameter 'g' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Combat.kt:173:25 Parameter 'dt' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:30:5 Lateinit is unnecessary: definitely initialized in constructors
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:31:5 Lateinit is unnecessary: definitely initialized in constructors
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:32:5 Lateinit is unnecessary: definitely initialized in constructors
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:342:29 Parameter 'dt' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MainActivity.kt:46:19 'onBackPressed(): Unit' is deprecated. Deprecated in Java
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Menu.kt:22:13 Variable 'c' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Progress.kt:130:19 Parameter 'kind' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/SfxWatch.kt:29:23 Parameter 'dt' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:31:9 'when' is exhaustive so 'else' is redundant here
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Weapons.kt:96:15 Parameter 'w' is never used
 
-BUILD FAILED in 19s
-29 actionable tasks: 29 executed
-exit=1
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798054098414.json
+
+BUILD SUCCESSFUL in 40s
+36 actionable tasks: 36 executed
+exit=0
