@@ -31,13 +31,30 @@ object Sprites {
         return b
     }
 
+    private const val MAXPX = 192
+
     private fun load(key: String): Bitmap? {
         if (files.isEmpty()) return null
         val name = resolved.getOrPut(key) { SpriteMap.resolve(key, files) } ?: return null
         val raw = runCatching {
-            assets.open(name).use { BitmapFactory.decodeStream(it) }
+            assets.open(name).use { decodeSmall(it) }
         }.getOrNull() ?: return null
         return runCatching { keyOut(raw) }.getOrDefault(raw)
+    }
+
+    private fun decodeSmall(input: java.io.InputStream): Bitmap? {
+        val bytes = input.readBytes()
+        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+        val w = bmp.width
+        val h = bmp.height
+        val big = maxOf(w, h)
+        if (big <= MAXPX) return bmp
+        val k = MAXPX.toFloat() / big
+        val nw = (w * k).toInt().coerceAtLeast(1)
+        val nh = (h * k).toInt().coerceAtLeast(1)
+        val out = Bitmap.createScaledBitmap(bmp, nw, nh, true)
+        if (out !== bmp) bmp.recycle()
+        return out
     }
     
     private fun keyOut(src: Bitmap): Bitmap {
