@@ -1,26 +1,26 @@
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:56:29: Expecting an element
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:56:42: Expecting an element
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:56:53: Expecting an element
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:57:5: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:59:5: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:59:19: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:60:9: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:60:19: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:60:21: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:60:22: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:60:24: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:61:5: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:63:5: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:63:10: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:64:9: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:64:22: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:64:24: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:65:9: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:65:28: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:65:30: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:66:5: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:67:1: Unexpected symbol
-e: file:///home/runner/work/penance/penance/app/build.gradle.kts:56:9: Unresolved reference: targetCompatibility
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:76:29: Expecting an element
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:76:42: Expecting an element
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:76:53: Expecting an element
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:77:5: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:79:5: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:79:19: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:80:9: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:80:19: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:80:21: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:80:22: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:80:24: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:81:5: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:83:5: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:83:10: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:84:9: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:84:22: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:84:24: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:85:9: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:85:28: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:85:30: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:86:5: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:87:1: Unexpected symbol
+e: file:///home/runner/work/penance/penance/app/build.gradle.kts:76:9: Unresolved reference: targetCompatibility
 r.java:57)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
