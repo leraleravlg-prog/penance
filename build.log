@@ -9,8 +9,8 @@ Daemon will be stopped at the end of the build
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:createDebugCompatibleScreenManifests
 > Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
@@ -21,16 +21,16 @@ Daemon will be stopped at the end of the build
 > Task :app:gatherSprites
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
-> Task :app:desugarDebugFileDependencies
-> Task :app:compressDebugAssets
-> Task :app:mergeDebugStartupProfile
-> Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugJniLibFolders
 > Task :app:processDebugManifestForPackage
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:compressDebugAssets
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugStartupProfile
+> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeLibDexDebug
 > Task :app:mergeDebugNativeLibs NO-SOURCE
 > Task :app:stripDebugDebugSymbols NO-SOURCE
-> Task :app:processDebugResources
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
@@ -49,7 +49,6 @@ w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/M
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MapScreen.kt:45:17 Variable 'k' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MapScreen.kt:60:21 Variable 'nx' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Progress.kt:130:19 Parameter 'kind' is never used
-w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Renderer.kt:24:16 Parameter 'w' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/SfxWatch.kt:29:23 Parameter 'dt' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:15:13 Variable 'c' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Weapons.kt:96:15 Parameter 'w' is never used
@@ -63,7 +62,7 @@ w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/W
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798045953302.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798046675559.json
 
-BUILD SUCCESSFUL in 43s
+BUILD SUCCESSFUL in 36s
 36 actionable tasks: 36 executed
