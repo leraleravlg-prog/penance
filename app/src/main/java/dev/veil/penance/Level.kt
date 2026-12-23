@@ -30,6 +30,6 @@ class Room(
     }
 
     fun carve(x: Int, y: Int, c: Char = '.') {
-        if (x in 1 until w - 1 && y in 1 until h - 1) grid[y][x] = c
+        if (x in 0 until w && y in 0 until h) grid[y][x] = c
     }
 }
