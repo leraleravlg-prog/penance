@@ -228,7 +228,15 @@ object SpriteMap {
         "end_void" to listOf("пустота", "void"),
         "end_mirror" to listOf("зеркало", "mirror"),
         "end_thirteen" to listOf("тринадцатый конец", "thirteen")
-    )
+    "btn_atk" to listOf("кнопка удар", "atk"),
+        "btn_parry" to listOf("кнопка парир", "parry"),
+        "btn_dash" to listOf("кнопка рывок", "dash"),
+        "btn_jump" to listOf("кнопка прыжок", "jump"),
+        "btn_act" to listOf("кнопка действие", "act"),
+        "btn_map" to listOf("кнопка карта", "map"),
+        "btn_pause" to listOf("кнопка пауза", "pause"),
+        "stick_base" to listOf("стик", "stick"),
+        )
 
     private val cyr = mapOf(
         'а' to "a", 'б' to "b", 'в' to "v", 'г' to "g", 'д' to "d", 'е' to "e",
