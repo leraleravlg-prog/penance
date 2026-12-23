@@ -134,7 +134,8 @@ object SpriteMap {
         "a_dash", "a_spin", "a_pound", "a_pull", "a_blink", "a_exec",
         "a_fan", "a_combo", "a_guard", "a_parity",
         "rel_reg", "rel_mute", "rel_key", "rel_oc",
-        "end_mince", "end_mute", "end_void", "end_mirror", "end_thirteen""btn_atk", "btn_parry", "btn_dash", "btn_jump", "btn_act", "btn_map", "btn_pause", "stick_base",
+        "end_mince", "end_mute", "end_void", "end_mirror", "end_thirteen",
+        "btn_atk", "btn_parry", "btn_dash", "btn_jump", "btn_act", "btn_map", "btn_pause", "stick_base",
     )
 
     private val hints: Map<String, List<String>> = mapOf(
@@ -227,16 +228,16 @@ object SpriteMap {
         "end_mute" to listOf("немая", "mute"),
         "end_void" to listOf("пустота", "void"),
         "end_mirror" to listOf("зеркало", "mirror"),
-        "end_thirteen" to listOf("тринадцатый конец", "thirteen")
-    "btn_atk" to listOf("кнопка удар", "atk"),
+        "end_thirteen" to listOf("тринадцатый конец", "thirteen"),
+        "btn_atk" to listOf("кнопка удар", "atk"),
         "btn_parry" to listOf("кнопка парир", "parry"),
         "btn_dash" to listOf("кнопка рывок", "dash"),
         "btn_jump" to listOf("кнопка прыжок", "jump"),
         "btn_act" to listOf("кнопка действие", "act"),
         "btn_map" to listOf("кнопка карта", "map"),
         "btn_pause" to listOf("кнопка пауза", "pause"),
-        "stick_base" to listOf("стик", "stick"),
-        )
+        "stick_base" to listOf("стик", "stick")
+    )
 
     private val cyr = mapOf(
         'а' to "a", 'б' to "b", 'в' to "v", 'г' to "g", 'д' to "d", 'е' to "e",
