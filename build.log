@@ -9,8 +9,8 @@ Daemon will be stopped at the end of the build
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
+> Task :app:mergeDebugResources
 > Task :app:extractDeepLinksDebug
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
@@ -18,183 +18,52 @@ Daemon will be stopped at the end of the build
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
+> Task :app:gatherSprites
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:mergeDebugAssets FAILED
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugStartupProfile
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
 > Task :app:processDebugManifestForPackage
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798045713293.json
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
 
-FAILURE: Build failed with an exception.
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Actors.kt:158:21 Parameter 'g' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Combat.kt:173:25 Parameter 'dt' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:30:5 Lateinit is unnecessary: definitely initialized in constructors
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:31:5 Lateinit is unnecessary: definitely initialized in constructors
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:32:5 Lateinit is unnecessary: definitely initialized in constructors
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:319:29 Parameter 'dt' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Input.kt:43:32 Parameter 'w' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Input.kt:43:42 Parameter 'h' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MainActivity.kt:46:19 'onBackPressed(): Unit' is deprecated. Deprecated in Java
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MapScreen.kt:45:17 Variable 'k' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MapScreen.kt:60:21 Variable 'nx' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Progress.kt:130:19 Parameter 'kind' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Renderer.kt:24:16 Parameter 'w' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/SfxWatch.kt:29:23 Parameter 'dt' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Ui.kt:15:13 Variable 'c' is never used
+w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Weapons.kt:96:15 Parameter 'w' is never used
 
-* What went wrong:
-Some problems were found with the configuration of task ':app:mergeDebugAssets' (type 'MergeSourceSetFolders').
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:packageDebugResources' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:packageDebugResources' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:packageDebugResources' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:packageDebugResources' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:parseDebugLocalResources' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:parseDebugLocalResources' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:parseDebugLocalResources' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:parseDebugLocalResources' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:processDebugMainManifest' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:processDebugMainManifest' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:processDebugMainManifest' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:processDebugMainManifest' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:processDebugManifest' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:processDebugManifest' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:processDebugManifest' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:processDebugManifest' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:extractDeepLinksDebug' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:extractDeepLinksDebug' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:extractDeepLinksDebug' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:extractDeepLinksDebug' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798045953302.json
 
-* Try:
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-
-* Exception is:
-org.gradle.internal.execution.WorkValidationException: Some problems were found with the configuration of task ':app:mergeDebugAssets' (type 'MergeSourceSetFolders').
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:packageDebugResources' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:packageDebugResources' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:packageDebugResources' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:packageDebugResources' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:parseDebugLocalResources' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:parseDebugLocalResources' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:parseDebugLocalResources' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:parseDebugLocalResources' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:processDebugMainManifest' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:processDebugMainManifest' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:processDebugMainManifest' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:processDebugMainManifest' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:processDebugManifest' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:processDebugManifest' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:processDebugManifest' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:processDebugManifest' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-  - Gradle detected a problem with the following location: '/home/runner/work/penance/penance'.
-    
-    Reason: Task ':app:mergeDebugAssets' uses this output of task ':app:extractDeepLinksDebug' without declaring an explicit or implicit dependency. This can lead to incorrect results being produced, depending on what order the tasks are executed.
-    
-    Possible solutions:
-      1. Declare task ':app:extractDeepLinksDebug' as an input of ':app:mergeDebugAssets'.
-      2. Declare an explicit dependency on ':app:extractDeepLinksDebug' from ':app:mergeDebugAssets' using Task#dependsOn.
-      3. Declare an explicit dependency on ':app:extractDeepLinksDebug' from ':app:mergeDebugAssets' using Task#mustRunAfter.
-    
-    For more information, please refer to https://docs.gradle.org/8.7/userguide/validation_problems.html#implicit_dependency in the Gradle documentation.
-	at org.gradle.internal.execution.WorkValidationException$BuilderWithSummary.build(WorkValidationException.java:137)
-	at org.gradle.internal.execution.WorkValidationException$BuilderWithSummary.get(WorkValidationException.java:119)
-	at org.gradle.internal.execution.steps.ValidateStep.throwValidationException(ValidateStep.java:174)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:98)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
-	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:64)
-	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:43)
-	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:125)
-	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:56)
-	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:289)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:48)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:35)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:61)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:127)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
-	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-
-
-BUILD FAILED in 18s
-16 actionable tasks: 16 executed
+BUILD SUCCESSFUL in 43s
+36 actionable tasks: 36 executed
