@@ -3,6 +3,14 @@ package dev.veil.penance
 object SpriteMap {
 
     private val exact: Map<String, String> = mapOf(
+        "VeniceAI_F99kC5A68ued94_0" to "btn_atk",
+        "VeniceAI_F99kC5A68ued94_1" to "btn_parry",
+        "VeniceAI_F99kC5A68ued94_2" to "btn_dash",
+        "VeniceAI_F99kC5A68ued94_3" to "btn_jump",
+        "VeniceAI_uav0jNiP_9mBGX_0" to "btn_act",
+        "VeniceAI_uav0jNiP_9mBGX_1" to "btn_map",
+        "VeniceAI_uav0jNiP_9mBGX_2" to "btn_pause",
+        "VeniceAI_uav0jNiP_9mBGX_3" to "stick_base",
         "VeniceAI_XlBi7iukU7gGW8_0" to "t_spikes",
         "VeniceAI_XlBi7iukU7gGW8_1" to "t_saw",
         "VeniceAI_XlBi7iukU7gGW8_2" to "t_voltage",
