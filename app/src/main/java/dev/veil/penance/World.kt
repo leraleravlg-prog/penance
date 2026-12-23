@@ -165,10 +165,15 @@ class World(private val g: Game) {
 
     private fun doorsCheck() {
         val p = g.player
-        if (p.x < 8f && room.doors.containsKey(Dir.L)) go(Dir.L)
-        else if (p.x > room.w * TILE - 8f && room.doors.containsKey(Dir.R)) go(Dir.R)
-        else if (p.y < 10f && room.doors.containsKey(Dir.U)) go(Dir.U)
-        else if (p.y > room.h * TILE - 6f && room.doors.containsKey(Dir.D)) go(Dir.D)
+        if (p.x < 8f) {
+            if (room.doors.containsKey(Dir.L)) go(Dir.L) else prevZone()
+        } else if (p.x > room.w * TILE - 8f) {
+            if (room.doors.containsKey(Dir.R)) go(Dir.R) else nextZone()
+        } else if (p.y < 10f && room.doors.containsKey(Dir.U)) {
+            go(Dir.U)
+        } else if (p.y > room.h * TILE - 6f && room.doors.containsKey(Dir.D)) {
+            go(Dir.D)
+        }
     }
 
     private fun cam(dt: Float) {
