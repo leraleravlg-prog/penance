@@ -3,18 +3,18 @@ plugins {
     kotlin("android")
 }
 
-tasks.configureEach {
-    if (name == "mergeDebugAssets") {
-        mustRunAfter(
-            "mergeDebugResources", "generateDebugResValues", "checkDebugAarMetadata",
-            "javaPreCompileDebug", "createDebugCompatibleScreenManifests"
-        )
+val spritesDir = layout.buildDirectory.dir("gen/sprites")
+
+val gatherSprites = tasks.register<Copy>("gatherSprites") {
+    from(rootDir) {
+        include("*.png", "*.webp", "*.jpg", "*.jpeg")
     }
-    if (name == "mergeReleaseAssets") {
-        mustRunAfter(
-            "mergeReleaseResources", "generateReleaseResValues", "checkReleaseAarMetadata",
-            "javaPreCompileRelease", "createReleaseCompatibleScreenManifests"
-        )
+    into(spritesDir)
+}
+
+tasks.configureEach {
+    if (name == "mergeDebugAssets" || name == "mergeReleaseAssets") {
+        dependsOn(gatherSprites)
     }
 }
 
@@ -30,9 +30,7 @@ android {
         versionName = "0.1"
     }
 
-    sourceSets["main"].assets.srcDir("$rootDir")
-    sourceSets["main"].assets.include("*.png", "*.webp", "*.jpg", "*.jpeg")
-    sourceSets["main"].assets.exclude("app/**", "build/**", ".gradle/**", ".git/**", ".github/**", "gradle/**")
+    sourceSets["main"].assets.srcDir(spritesDir.get().asFile)
 
     buildTypes {
         release {
