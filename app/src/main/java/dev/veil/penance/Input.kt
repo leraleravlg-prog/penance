@@ -17,7 +17,7 @@ object Layout {
         Btn("jump", 404f, 168f, 22f),
         Btn("act", 448f, 250f, 18f),
         Btn("map", 448f, 200f, 16f),
-        Btn("pause", 26f, 22f, 15f)
+        Btn("pause", 26f, 104f, 15f)
     )
 
     val buttons: List<Btn>
