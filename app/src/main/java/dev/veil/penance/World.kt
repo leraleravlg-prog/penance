@@ -76,9 +76,28 @@ class World(private val g: Game) {
 
     fun go(d: Dir) {
         val target = room.doors[d] ?: return
+        if (target < 0) { prevZone(); return }
         g.idx = target
         room = g.gen()
-        spawnAt(opp(d))
+        spawnAt(d)
+        g.say(Zone.all[g.zone].name)
+    }
+
+    private fun nextZone() {
+        if (g.zone >= Zone.all.lastIndex) return
+        g.zone++
+        g.idx = 0
+        room = g.gen()
+        spawnAt(Dir.R)
+        g.say(Zone.all[g.zone].name)
+    }
+
+    private fun prevZone() {
+        if (g.zone <= 0) return
+        g.zone--
+        g.idx = Zone.ROOMS - 1
+        room = g.gen()
+        spawnAt(Dir.L)
         g.say(Zone.all[g.zone].name)
     }
 
