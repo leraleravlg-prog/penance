@@ -40,7 +40,7 @@ object Sprites {
         }.getOrNull() ?: return null
         return runCatching { keyOut(raw) }.getOrDefault(raw)
     }
-
+    
     private fun keyOut(src: Bitmap): Bitmap {
         val w = src.width
         val h = src.height
