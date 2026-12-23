@@ -256,8 +256,29 @@ class Game(private val ctx: Context, val r: Renderer) {
                 input.commit()
                 return
             }
-            S.TREE, S.FORGE -> {
-                if (input.edge("act") || input.edge("parry")) state = S.PLAY
+            S.TREE -> {
+                if (input.edge("up")) { treeSel = (treeSel - 1 + PTree.all.size) % PTree.all.size; Sfx.ui() }
+                if (input.edge("down")) { treeSel = (treeSel + 1) % PTree.all.size; Sfx.ui() }
+                if (input.edge("act") || input.edge("atk")) {
+                    val n = PTree.all[treeSel]
+                    if (prog.lvl(n.id) >= n.max) say("МАКСИМУМ")
+                    else if (prog.buyNode(n.id, 0)) { prog.recalc(this); Sfx.relic(); say("КУПЛЕНО") }
+                    else say("НЕ ХВАТАЕТ ХРОМА")
+                }
+                if (input.edge("parry")) state = S.PLAY
+                input.commit()
+                return
+            }
+            S.FORGE -> {
+                if (input.edge("up")) { forgeSel = (forgeSel - 1 + Arsenal.all.size) % Arsenal.all.size; Sfx.ui() }
+                if (input.edge("down")) { forgeSel = (forgeSel + 1) % Arsenal.all.size; Sfx.ui() }
+                if (input.edge("act") || input.edge("atk")) {
+                    val w = Arsenal.all[forgeSel]
+                    if (prog.wst(w.id) >= 3) say("ПРЕДЕЛ")
+                    else if (prog.evolve(w.id)) { prog.recalc(this); Sfx.relic(); say("ПЕРЕПЛАВЛЕНО") }
+                    else say("НЕ ХВАТАЕТ ХРОМА")
+                }
+                if (input.edge("parry")) state = S.PLAY
                 input.commit()
                 return
             }
@@ -430,33 +451,44 @@ class Game(private val ctx: Context, val r: Renderer) {
 
     private fun treeScreen() {
         r.rect(r.c, 0f, 0f, VW, VH, 0xF205070C.toInt())
-        r.text("ДЕРЕВО", VW / 2f, 40f, 1.6f, 0xFFD8C6A0.toInt(), 1)
-        r.text("ХРОМ ${prog.chrome}", VW - 12f, 40f, 0.9f, 0xFFC08A3A.toInt(), 2)
-        var y = 70f
-        for (n in PTree.all) {
+        r.text("ДЕРЕВО", VW / 2f, 30f, 1.5f, 0xFFD8C6A0.toInt(), 1)
+        r.text("ХРОМ ${prog.chrome}", VW - 12f, 30f, 0.9f, 0xFFC08A3A.toInt(), 2)
+        var y = 50f
+        for (i in PTree.all.indices) {
+            val n = PTree.all[i]
             val lv = prog.lvl(n.id)
+            val on = i == treeSel
+            if (on) r.rect(r.c, 10f, y - 10f, VW - 20f, 17f, 0x33C08A3A)
             val col = if (lv >= n.max) 0xFF3AB07A.toInt() else if (prog.chrome >= n.cost) 0xFFC08A3A.toInt() else 0xFF5A5040.toInt()
-            r.text("${n.name}  $lv/${n.max}", 20f, y, 0.85f, col, 0)
-            r.text(n.desc, 20f, y + 12f, 0.68f, 0xFF6E6455.toInt(), 0)
-            y += 34f
+            r.text("${n.name}  $lv/${n.max}", 22f, y, 0.82f, col, 0)
+            if (on) r.text("›", 13f, y, 0.9f, 0xFFFFD98A.toInt(), 0)
+            y += 17f
         }
-        r.text("ACT — купить, PARRY — назад", VW / 2f, VH - 24f, 0.8f, 0xFF6E6455.toInt(), 1)
+        val sel = PTree.all[treeSel]
+        r.rect(r.c, 10f, VH - 44f, VW - 20f, 24f, 0xCC05070C.toInt())
+        r.text(sel.desc, 20f, VH - 34f, 0.8f, 0xFF9C8E74.toInt(), 0)
+        r.text("цена ${sel.cost} хрома", VW - 20f, VH - 34f, 0.8f, 0xFFC08A3A.toInt(), 2)
+        r.text("▲▼ выбор · ACT купить · PARRY назад", VW / 2f, VH - 10f, 0.8f, 0xFF6E6455.toInt(), 1)
     }
 
     private fun forgeScreen() {
         r.rect(r.c, 0f, 0f, VW, VH, 0xF205070C.toInt())
-        r.text("КУЗНЯ", VW / 2f, 40f, 1.6f, 0xFFD8C6A0.toInt(), 1)
-        r.text("ХРОМ ${prog.chrome}", VW - 12f, 40f, 0.9f, 0xFFC08A3A.toInt(), 2)
-        var y = 76f
-        for (w in Arsenal.all) {
+        r.text("КУЗНЯ", VW / 2f, 34f, 1.5f, 0xFFD8C6A0.toInt(), 1)
+        r.text("ХРОМ ${prog.chrome}", VW - 12f, 34f, 0.9f, 0xFFC08A3A.toInt(), 2)
+        var y = 72f
+        for (i in Arsenal.all.indices) {
+            val w = Arsenal.all[i]
             val st = prog.wst(w.id)
             val cost = 18 * st
+            val on = i == forgeSel
+            if (on) r.rect(r.c, 10f, y - 13f, VW - 20f, 38f, 0x33C08A3A)
             val col = if (st >= 3) 0xFF3AB07A.toInt() else if (prog.chrome >= cost) 0xFFC08A3A.toInt() else 0xFF5A5040.toInt()
-            r.text("${w.name}  стадия $st/3", 20f, y, 0.9f, col, 0)
-            if (st < 3) r.text("переплав: $cost", 20f, y + 12f, 0.7f, 0xFF6E6455.toInt(), 0)
-            y += 40f
+            r.text("${w.name}  стадия $st/3", 22f, y, 0.9f, col, 0)
+            if (st < 3) r.text("переплав: $cost", 22f, y + 12f, 0.7f, 0xFF6E6455.toInt(), 0)
+            if (on) r.text("›", 13f, y, 0.9f, 0xFFFFD98A.toInt(), 0)
+            y += 44f
         }
-        r.text("ACT — ковать, PARRY — назад", VW / 2f, VH - 24f, 0.8f, 0xFF6E6455.toInt(), 1)
+        r.text("▲▼ выбор · ACT ковать · PARRY назад", VW / 2f, VH - 10f, 0.8f, 0xFF6E6455.toInt(), 1)
     }
 
     private fun codexScreen() {
