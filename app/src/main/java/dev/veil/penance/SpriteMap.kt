@@ -110,6 +110,22 @@ object SpriteMap {
         "VeniceAI_QFpOiJW4Enp0xM_1" to "e_seamstress",
         "VeniceAI_QFpOiJW4Enp0xM_2" to "e_mummy",
         "VeniceAI_QFpOiJW4Enp0xM_3" to "e_wailer"
+        "VeniceAI_fewspPZC-D9qbl_0" to "p_idle",
+        "VeniceAI_fewspPZC-D9qbl_1" to "p_sheet",
+        "VeniceAI_fewspPZC-D9qbl_2" to "p_parry",
+        "VeniceAI_fewspPZC-D9qbl_3" to "p_guard",
+        "VeniceAI_H_uPTW5mitNK_f_2" to "w_claw",
+        "VeniceAI_H_uPTW5mitNK_f_3" to "w_katana",
+        "VeniceAI_nTIlzFqpTvVNHR_0" to "w_ehammer",
+        "VeniceAI_KiR35lIHe6M321_0" to "w_thirteen",
+        "VeniceAI_OJy8KnAJPzKfHR_0" to "e_leech",
+        "VeniceAI_OJy8KnAJPzKfHR_1" to "e_censer",
+        "VeniceAI_8phS8jOjmSYEM6_0" to "e_cantor",
+        "VeniceAI_8phS8jOjmSYEM6_1" to "e_spitter",
+        "VeniceAI_8phS8jOjmSYEM6_2" to "e_nailwalker",
+        "VeniceAI_8phS8jOjmSYEM6_3" to "e_weeper",
+        "VeniceAI_v1rOsM6WYKwkV2_3" to "e_ashurn",
+        "VeniceAI_8PLHDavXBU8HZ3_0" to "e_deacon",
     )
 
     private val keys = listOf(
