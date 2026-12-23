@@ -33,8 +33,7 @@ object Sprites {
 
     private fun load(key: String): Bitmap? {
         if (files.isEmpty()) return null
-        val name = if (resolved.containsKey(key)) resolved[key]
-        else SpriteMap.resolve(key, files).also { resolved[key] = it } ?: return null
+        val name = resolved.getOrPut(key) { SpriteMap.resolve(key, files) } ?: return null
         val raw = runCatching {
             assets.open(name).use { BitmapFactory.decodeStream(it) }
         }.getOrNull() ?: return null
