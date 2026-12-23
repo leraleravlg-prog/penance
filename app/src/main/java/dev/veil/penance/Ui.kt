@@ -7,10 +7,9 @@ class Ui(private val g: Game, private val s: Settings) {
         if (g.dialog != null) g.dialogT += dt
     }
 
-        fun draw() {
+    fun draw() {
         hud()
         if (g.state == S.PLAY) questTag()
-        if (g.breach.open) breachBox()
         if (g.breach.open) breachBox()
         g.dialog?.let { dialogBox(it) }
         toast()
@@ -86,17 +85,17 @@ class Ui(private val g: Game, private val s: Settings) {
             r.frame(c, VW / 2f - ww / 2f, VH - 74f, ww, 20f, 0xFF7A5A2E.toInt())
             r.text(h.text, VW / 2f, VH - 60f, 0.95f, 0xFFD8C6A0.toInt(), 1)
         }
-        
     }
-private fun questTag() {
+
+    private fun questTag() {
         val id = g.prog.questsTaken.firstOrNull { it !in g.prog.questsDone } ?: return
         val q = Quests.byId(id) ?: return
         val r = g.r
         r.sprite("h_quest", 20f, 112f, 18f, 18f)
         r.text("ПОРУЧЕНИЕ: " + q.npc, 32f, 110f, 0.8f, 0xFFC08A3A.toInt(), 0)
-}
+    }
 
-    private fun controls() 
+    private fun controls() {
         val r = g.r
         val c = r.c
         val l = Layout
@@ -179,9 +178,9 @@ private fun questTag() {
         val w = g.toast.length * 5.4f + 20f
         r.rect(c, VW / 2f - w / 2f, 74f, w, 20f, ((0xCC * a).toInt() shl 24) or 0x05070C)
         r.text(g.toast, VW / 2f, 88f, 1.1f, 0xFFD8C6A0.toInt(), 1)
-    {
-            
- private fun endingCard() {
+    }
+
+    private fun endingCard() {
         val r = g.r
         val c = r.c
         val e = Endings.byId(g.endingId) ?: return
