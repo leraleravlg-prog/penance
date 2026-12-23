@@ -21,7 +21,7 @@ Daemon will be stopped at the end of the build
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets FAILED
 > Task :app:processDebugManifestForPackage
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798045444743.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798045713293.json
 
 FAILURE: Build failed with an exception.
 
@@ -196,5 +196,5 @@ org.gradle.internal.execution.WorkValidationException: Some problems were found 
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
 
 
-BUILD FAILED in 12s
+BUILD FAILED in 18s
 16 actionable tasks: 16 executed
