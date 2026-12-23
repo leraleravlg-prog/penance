@@ -14,6 +14,26 @@ android {
         versionCode = 1
         versionName = "0.1"
     }
+    tasks.configureEach {
+    if (name == "mergeDebugAssets") {
+        mustRunAfter(
+            "mergeDebugResources",
+            "generateDebugResValues",
+            "checkDebugAarMetadata",
+            "javaPreCompileDebug",
+            "createDebugCompatibleScreenManifests"
+        )
+    }
+    if (name == "mergeReleaseAssets") {
+        mustRunAfter(
+            "mergeReleaseResources",
+            "generateReleaseResValues",
+            "checkReleaseAarMetadata",
+            "javaPreCompileRelease",
+            "createReleaseCompatibleScreenManifests"
+        )
+    }
+    }
 
     sourceSets["main"].assets.srcDir("$rootDir")
     sourceSets["main"].assets.include("*.png", "*.webp", "*.jpg", "*.jpeg")
