@@ -1,7 +1,6 @@
 package dev.veil.penance
 
 import android.view.MotionEvent
-import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.min
 
@@ -12,13 +11,13 @@ object Layout {
     var lefty = false
 
     private val base = listOf(
-        Btn("jump", 432f, 196f, 24f),
-        Btn("atk", 396f, 240f, 26f),
-        Btn("parry", 342f, 244f, 20f),
-        Btn("dash", 306f, 206f, 18f),
-        Btn("act", 268f, 240f, 16f),
-        Btn("map", 452f, 150f, 14f),
-        Btn("pause", 26f, 20f, 14f)
+        Btn("atk", 412f, 226f, 30f),
+        Btn("parry", 356f, 240f, 24f),
+        Btn("dash", 344f, 190f, 20f),
+        Btn("jump", 404f, 168f, 22f),
+        Btn("act", 448f, 250f, 18f),
+        Btn("map", 448f, 200f, 16f),
+        Btn("pause", 26f, 22f, 15f)
     )
 
     val buttons: List<Btn>
@@ -26,6 +25,10 @@ object Layout {
             val x = if (lefty) VW - it.x else it.x
             Btn(it.id, x, it.y, it.r * scale)
         }
+
+    val stickX get() = if (lefty) VW - 74f else 74f
+    val stickY = 208f
+    val stickR get() = 46f * scale
 }
 
 class Input {
@@ -41,19 +44,18 @@ class Input {
     fun commit() { prev = HashSet(held) }
 
     fun handle(e: MotionEvent, w: Float, h: Float) {
+        val s = min(w / VW, h / VH).coerceAtLeast(0.01f)
+        val ox = (w - VW * s) / 2f
+        val oy = (h - VH * s) / 2f
         when (e.actionMasked) {
-            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
-                val i = e.actionIndex
-                pts[e.getPointerId(i)] = floatArrayOf(e.getX(i), e.getY(i))
-            }
-            MotionEvent.ACTION_MOVE -> {
+            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_MOVE -> {
                 for (i in 0 until e.pointerCount) {
-                    pts[e.getPointerId(i)] = floatArrayOf(e.getX(i), e.getY(i))
+                    pts[e.getPointerId(i)] =
+                        floatArrayOf((e.getX(i) - ox) / s, (e.getY(i) - oy) / s)
                 }
             }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP ->
                 pts.remove(e.getPointerId(e.actionIndex))
-            }
             MotionEvent.ACTION_CANCEL -> pts.clear()
         }
         rebuild()
@@ -64,26 +66,25 @@ class Input {
         stickPointer = -1
         var sx = 0f
         var sy = 0f
-        val originX = 90f
-        val originY = VH - 70f
         for ((id, p) in pts) {
             var isBtn = false
             for (b in Layout.buttons) {
-                if (hypot(p[0] - b.x, p[1] - b.y) <= b.r * 1.3f) {
+                if (hypot(p[0] - b.x, p[1] - b.y) <= b.r * 1.35f) {
                     next.add(b.id)
                     isBtn = true
                 }
             }
             if (isBtn) continue
-            if (stickPointer == -1 && p[0] < VW * 0.45f) {
+            val onSide = if (Layout.lefty) p[0] > VW * 0.55f else p[0] < VW * 0.45f
+            if (stickPointer == -1 && onSide) {
                 stickPointer = id
-                sx = p[0] - originX
-                sy = p[1] - originY
+                sx = p[0] - Layout.stickX
+                sy = p[1] - Layout.stickY
             }
         }
         val len = hypot(sx, sy)
-        if (len > 8f) {
-            val k = min(1f, (len - 8f) / 40f)
+        if (len > 6f) {
+            val k = min(1f, (len - 6f) / (Layout.stickR * 0.7f))
             stickX = sx / len * k
             stickY = sy / len * k
         } else {
@@ -97,5 +98,11 @@ class Input {
         held = next
     }
 
-    fun clearAll() { held = HashSet(); prev = HashSet(); pts.clear(); stickX = 0f; stickY = 0f }
+    fun clearAll() {
+        held = HashSet()
+        prev = HashSet()
+        pts.clear()
+        stickX = 0f
+        stickY = 0f
+    }
 }
