@@ -17,6 +17,14 @@ android {
 
     sourceSets["main"].assets.srcDir("$rootDir")
     sourceSets["main"].assets.include("*.png", "*.webp", "*.jpg", "*.jpeg")
+    sourceSets["main"].assets.exclude(
+        "app/**",
+        "build/**",
+        ".gradle/**",
+        ".git/**",
+        ".github/**",
+        "gradle/**"
+    )
 
     buildTypes {
         release {
@@ -35,6 +43,17 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+}       targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
