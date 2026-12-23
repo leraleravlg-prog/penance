@@ -50,6 +50,8 @@ class Game(private val ctx: Context, val r: Renderer) {
     var dialogT = 0f
     var endingId = ""
     var codexTab = 0
+    var treeSel = 0
+    var forgeSel = 0
     var lightPulse = 0f
     var verdictX = 0f
     var verdictY = 0f
@@ -110,8 +112,8 @@ class Game(private val ctx: Context, val r: Renderer) {
 
     fun resume() { state = S.PLAY; menu.settingsMode = false }
     fun toTitle() { state = S.TITLE; prog.flush() }
-    fun openTree() { state = S.TREE }
-    fun openForge() { state = S.FORGE }
+    fun openTree() { treeSel = 0; state = S.TREE }
+    fun openForge() { forgeSel = 0; state = S.FORGE }
     fun openMap() { map.open(); state = S.MAP }
     fun openCodex() { codexTab = 0; state = S.CODEX }
     fun openCast() { codexTab = 1; state = S.CODEX }
