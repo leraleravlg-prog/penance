@@ -7,8 +7,10 @@ class Ui(private val g: Game, private val s: Settings) {
         if (g.dialog != null) g.dialogT += dt
     }
 
-    fun draw() {
+        fun draw() {
         hud()
+        if (g.state == S.PLAY) questTag()
+        if (g.breach.open) breachBox()
         if (g.breach.open) breachBox()
         g.dialog?.let { dialogBox(it) }
         toast()
@@ -84,9 +86,17 @@ class Ui(private val g: Game, private val s: Settings) {
             r.frame(c, VW / 2f - ww / 2f, VH - 74f, ww, 20f, 0xFF7A5A2E.toInt())
             r.text(h.text, VW / 2f, VH - 60f, 0.95f, 0xFFD8C6A0.toInt(), 1)
         }
+        
     }
+private fun questTag() {
+        val id = g.prog.questsTaken.firstOrNull { it !in g.prog.questsDone } ?: return
+        val q = Quests.byId(id) ?: return
+        val r = g.r
+        r.sprite("h_quest", 20f, 112f, 18f, 18f)
+        r.text("ПОРУЧЕНИЕ: " + q.npc, 32f, 110f, 0.8f, 0xFFC08A3A.toInt(), 0)
+}
 
-    private fun controls() {
+    private fun controls() 
         val r = g.r
         val c = r.c
         val l = Layout
@@ -169,20 +179,22 @@ class Ui(private val g: Game, private val s: Settings) {
         val w = g.toast.length * 5.4f + 20f
         r.rect(c, VW / 2f - w / 2f, 74f, w, 20f, ((0xCC * a).toInt() shl 24) or 0x05070C)
         r.text(g.toast, VW / 2f, 88f, 1.1f, 0xFFD8C6A0.toInt(), 1)
-    }
-
-    private fun endingCard() {
+    {
+            
+ private fun endingCard() {
         val r = g.r
         val c = r.c
         val e = Endings.byId(g.endingId) ?: return
         r.rect(c, 0f, 0f, VW, VH, 0xF205070C.toInt())
-        r.text(e.title, VW / 2f, VH * 0.28f, 2.6f, 0xFFFFD98A.toInt(), 1)
-        var ty = VH * 0.42f
+        r.sprite("end_" + g.endingId, VW / 2f, 104f, 144f, 92f)
+        r.frame(c, VW / 2f - 72f, 12f, 144f, 92f, 0xFF7A5A2E.toInt())
+        r.text(e.title, VW / 2f, 126f, 2.2f, 0xFFFFD98A.toInt(), 1)
+        var ty = 146f
         for (line in e.text.split("\n")) {
-            r.text(line, VW / 2f, ty, 1.05f, 0xFF9C8E74.toInt(), 1)
-            ty += 14f
+            r.text(line, VW / 2f, ty, 1f, 0xFF9C8E74.toInt(), 1)
+            ty += 13f
         }
-        r.text("ACT — в главное", VW / 2f, VH - 30f, 1f, 0xFF6E6455.toInt(), 1)
+        r.text("ACT — в главное", VW / 2f, VH - 16f, 1f, 0xFF6E6455.toInt(), 1)
     }
 
     fun breachTick(dt: Float) = g.breach.tick(g, dt)
