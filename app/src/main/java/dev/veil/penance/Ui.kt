@@ -85,7 +85,6 @@ class Ui(private val g: Game, private val s: Settings) {
             r.text(h.text, VW / 2f, VH - 60f, 0.95f, 0xFFD8C6A0.toInt(), 1)
         }
     }
-    }
 
     private fun controls() {
         val r = g.r
