@@ -3,6 +3,21 @@ plugins {
     kotlin("android")
 }
 
+tasks.configureEach {
+    if (name == "mergeDebugAssets") {
+        mustRunAfter(
+            "mergeDebugResources", "generateDebugResValues", "checkDebugAarMetadata",
+            "javaPreCompileDebug", "createDebugCompatibleScreenManifests"
+        )
+    }
+    if (name == "mergeReleaseAssets") {
+        mustRunAfter(
+            "mergeReleaseResources", "generateReleaseResValues", "checkReleaseAarMetadata",
+            "javaPreCompileRelease", "createReleaseCompatibleScreenManifests"
+        )
+    }
+}
+
 android {
     namespace = "dev.veil.penance"
     compileSdk = 34
@@ -17,22 +32,12 @@ android {
 
     sourceSets["main"].assets.srcDir("$rootDir")
     sourceSets["main"].assets.include("*.png", "*.webp", "*.jpg", "*.jpeg")
-    sourceSets["main"].assets.exclude(
-        "app/**",
-        "build/**",
-        ".gradle/**",
-        ".git/**",
-        ".github/**",
-        "gradle/**"
-    )
+    sourceSets["main"].assets.exclude("app/**", "build/**", ".gradle/**", ".git/**", ".github/**", "gradle/**")
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
             isMinifyEnabled = false
@@ -52,26 +57,5 @@ android {
     lint {
         abortOnError = false
         checkReleaseBuilds = false
-    }
-}
-
-tasks.configureEach {
-    if (name == "mergeDebugAssets") {
-        mustRunAfter(
-            "mergeDebugResources",
-            "generateDebugResValues",
-            "checkDebugAarMetadata",
-            "javaPreCompileDebug",
-            "createDebugCompatibleScreenManifests"
-        )
-    }
-    if (name == "mergeReleaseAssets") {
-        mustRunAfter(
-            "mergeReleaseResources",
-            "generateReleaseResValues",
-            "checkReleaseAarMetadata",
-            "javaPreCompileRelease",
-            "createReleaseCompatibleScreenManifests"
-        )
     }
 }
