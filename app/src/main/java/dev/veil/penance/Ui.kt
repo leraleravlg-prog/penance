@@ -16,39 +16,67 @@ class Ui(private val g: Game, private val s: Settings) {
         if (g.endingId.isNotEmpty()) endingCard()
     }
 
+    private fun abilIcon(a: Abil): String = when (a) {
+        Abil.DASH_SLASH -> "a_dash"
+        Abil.SPIN -> "a_spin"
+        Abil.POUND -> "a_pound"
+        Abil.PULL -> "a_pull"
+        Abil.BLINK -> "a_blink"
+        Abil.EXECUTE -> "a_exec"
+        Abil.FAN -> "a_fan"
+        Abil.COMBO -> "a_combo"
+        Abil.GUARD -> "a_guard"
+        Abil.PARITY -> "a_parity"
+        else -> "a_exec"
+    }
+
     private fun hud() {
         val r = g.r
         val c = r.c
         val p = g.player
 
-        r.text("HP", 12f, 20f, 1.1f, 0xFF6E6455.toInt(), 0)
-        r.bar(c, 12f, 26f, 140f, 9f, p.hp / p.maxHp, 0xFFB03A3A.toInt())
-        r.text("${p.hp.toInt()}", 158f, 34f, 1.1f, 0xFFD8C6A0.toInt(), 0)
+        r.sprite("h_hp", 92f, 36f, 168f, 32f)
+        r.bar(c, 24f, 24f, 136f, 10f, p.hp / p.maxHp, 0xFFB03A3A.toInt())
+        r.text("${p.hp.toInt()}", 172f, 33f, 1.1f, 0xFFD8C6A0.toInt(), 0)
 
         if (g.prog.jamT <= 0f) {
-            r.text("ЭН", 12f, 50f, 1.1f, 0xFF6E6455.toInt(), 0)
-            r.bar(c, 12f, 56f, 140f, 7f, p.energy / p.energyMax, 0xFF3A8AB0.toInt())
+            r.sprite("h_energy", 92f, 60f, 168f, 24f)
+            r.bar(c, 24f, 48f, 136f, 7f, p.energy / p.energyMax, 0xFF3A8AB0.toInt())
         }
 
-        r.text("ХРОМ ${g.prog.chrome}", VW - 12f, 22f, 1.3f, 0xFFC08A3A.toInt(), 2)
-        r.text("СТАДИЯ ${g.prog.stage}", VW - 12f, 38f, 1f, 0xFF9C8E74.toInt(), 2)
+        if (p.corrupt > 1f) {
+            r.sprite("h_corrupt", 20f, 84f, 16f, 16f)
+            r.bar(c, 34f, 74f, 120f, 5f, p.corrupt / p.corruptMax, 0xFF8A3AC0.toInt())
+            if (p.corrupt > 60f) r.text("ПОРЧА", 34f, 92f, 0.85f, 0xFFB07AD8.toInt(), 0)
+        }
 
-        if (g.prog.corrupt > 1f) {
-            r.bar(c, 12f, 68f, 140f, 5f, g.prog.corrupt / 100f, 0xFF8A3AC0.toInt())
-            if (g.prog.corrupt > 60f) r.text("ПОРЧА", 158f, 74f, 0.9f, 0xFFB07AD8.toInt(), 0)
+        r.sprite("h_chrome", VW - 84f, 30f, 18f, 18f)
+        r.text("${g.prog.chrome}", VW - 70f, 29f, 1.3f, 0xFFC08A3A.toInt(), 0)
+        r.text("СТАДИЯ ${g.prog.stage}", VW - 12f, 46f, 1f, 0xFF9C8E74.toInt(), 2)
+
+        if (p.comboLeft > 0) {
+            r.sprite("h_combo", VW - 58f, 78f, 18f, 18f)
+            r.text("x${p.comboLeft}", VW - 46f, 76f, 1.2f, 0xFFFFD98A.toInt(), 0)
+        }
+
+        val boss = g.world.foes.firstOrNull { it.boss && !it.dead }
+        if (boss != null) {
+            r.sprite(boss.s.sprite, VW / 2f - 128f, 118f, 36f, 36f)
+            r.sprite("h_boss", VW / 2f, 114f, 224f, 18f)
+            r.bar(c, VW / 2f - 100f, 106f, 200f, 7f, boss.hp / boss.maxHp, 0xFFB03A3A.toInt())
         }
 
         val w = p.weapon
-        r.text(w.name, 12f, VH - 22f, 1.1f, 0xFF9C8E74.toInt(), 0)
+        r.text(w.name, 152f, 224f, 1f, 0xFF9C8E74.toInt(), 0)
         for (i in w.abil.indices) {
-            val x = 12f + i * 24f
-            r.frame(c, x, VH - 18f, 20f, 15f, 0xFF7A5A2E.toInt())
-            r.text("${i + 1}", x + 8f, VH - 7f, 0.9f, 0xFFC08A3A.toInt(), 0)
+            val x = 152f + i * 30f
+            r.sprite("h_slot", x + 12f, VH - 14f, 26f, 26f)
+            r.sprite(abilIcon(w.abil[i]), x + 12f, VH - 12f, 20f, 20f)
+            if (p.energy < 10f || p.ab != null) r.rect(c, x - 1f, VH - 27f, 26f, 26f, 0x77000000)
+            r.text("${i + 1}", x + 1f, VH - 2f, 0.8f, 0xFFC08A3A.toInt(), 0)
         }
 
-        if (p.riposteT > 0f) {
-            r.text("РИПОСТ", VW / 2f, VH * 0.55f, 1.6f, 0xFFFFD98A.toInt(), 1)
-        }
+        if (p.riposteT > 0f) r.text("РИПОСТ", VW / 2f, VH * 0.55f, 1.6f, 0xFFFFD98A.toInt(), 1)
 
         Tutorial.current(g)?.let { h ->
             val ww = h.text.length * 4.4f + 20f
@@ -56,6 +84,7 @@ class Ui(private val g: Game, private val s: Settings) {
             r.frame(c, VW / 2f - ww / 2f, VH - 74f, ww, 20f, 0xFF7A5A2E.toInt())
             r.text(h.text, VW / 2f, VH - 60f, 0.95f, 0xFFD8C6A0.toInt(), 1)
         }
+    }
     }
 
     private fun controls() {
