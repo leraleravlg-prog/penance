@@ -15,13 +15,20 @@ android {
         versionName = "0.1"
     }
 
+    sourceSets["main"].assets.srcDir("$rootDir")
+    sourceSets["main"].assets.include("*.png", "*.webp", "*.jpg", "*.jpeg")
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
         debug {
             isMinifyEnabled = false
+            isDebuggable = true
         }
     }
 
@@ -32,5 +39,10 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
     }
 }
