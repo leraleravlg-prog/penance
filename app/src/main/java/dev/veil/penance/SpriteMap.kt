@@ -109,7 +109,7 @@ object SpriteMap {
         "VeniceAI_QFpOiJW4Enp0xM_0" to "e_smoker",
         "VeniceAI_QFpOiJW4Enp0xM_1" to "e_seamstress",
         "VeniceAI_QFpOiJW4Enp0xM_2" to "e_mummy",
-        "VeniceAI_QFpOiJW4Enp0xM_3" to "e_wailer"
+        "VeniceAI_QFpOiJW4Enp0xM_3" to "e_wailer",
         "VeniceAI_fewspPZC-D9qbl_0" to "p_idle",
         "VeniceAI_fewspPZC-D9qbl_1" to "p_sheet",
         "VeniceAI_fewspPZC-D9qbl_2" to "p_parry",
