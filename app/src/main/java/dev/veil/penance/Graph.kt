@@ -1,24 +1,24 @@
 package dev.veil.penance
 
-class Zone(val name: String, val boss: Char, val style: Style)
+class ZoneInfo(val name: String, val boss: Char, val style: Style)
 
 object Zone {
     const val ROOMS = 9
     val all = listOf(
-        Zone("ПРИТВОР", '1', Style.CORRIDOR),
-        Zone("АРСЕНАЛ-ЧАСОВНЯ", '2', Style.CORRIDOR),
-        Zone("ХОР-НЕФ", '3', Style.CORRIDOR),
-        Zone("МЯСО-ЛИТЕЙНЯ", '4', Style.FOUNDRY),
-        Zone("КОЛОКОЛЬНЯ", '5', Style.TOWER),
-        Zone("ЗАПИРАЮЩИЕ ПАЛАТЫ", '6', Style.TOWER),
-        Zone("ПЕРЕПЛАВ", '7', Style.FOUNDRY),
-        Zone("СЕРДЦЕ ХОРА", '8', Style.VOID),
-        Zone("ПУСТОТА", '9', Style.VOID),
-        Zone("ПРИДЕЛ ПЕРВОГО КЛИНКА", 'a', Style.VOID),
-        Zone("ЗЕРКАЛЬНЫЙ ПРИДЕЛ", 'b', Style.CORRIDOR),
-        Zone("ТРИНАДЦАТЫЙ ПРИДЕЛ", 'c', Style.VOID),
-        Zone("ЛИТЕЙНЫЙ ОБХОД", 'd', Style.FOUNDRY),
-        Zone("НИЖНИЕ ПАЛАТЫ", 'e', Style.TOWER)
+        ZoneInfo("ПРИТВОР", '1', Style.CORRIDOR),
+        ZoneInfo("АРСЕНАЛ-ЧАСОВНЯ", '2', Style.CORRIDOR),
+        ZoneInfo("ХОР-НЕФ", '3', Style.CORRIDOR),
+        ZoneInfo("МЯСО-ЛИТЕЙНЯ", '4', Style.FOUNDRY),
+        ZoneInfo("КОЛОКОЛЬНЯ", '5', Style.TOWER),
+        ZoneInfo("ЗАПИРАЮЩИЕ ПАЛАТЫ", '6', Style.TOWER),
+        ZoneInfo("ПЕРЕПЛАВ", '7', Style.FOUNDRY),
+        ZoneInfo("СЕРДЦЕ ХОРА", '8', Style.VOID),
+        ZoneInfo("ПУСТОТА", '9', Style.VOID),
+        ZoneInfo("ПРИДЕЛ ПЕРВОГО КЛИНКА", 'a', Style.VOID),
+        ZoneInfo("ЗЕРКАЛЬНЫЙ ПРИДЕЛ", 'b', Style.CORRIDOR),
+        ZoneInfo("ТРИНАДЦАТЫЙ ПРИДЕЛ", 'c', Style.VOID),
+        ZoneInfo("ЛИТЕЙНЫЙ ОБХОД", 'd', Style.FOUNDRY),
+        ZoneInfo("НИЖНИЕ ПАЛАТЫ", 'e', Style.TOWER)
     )
 }
 
