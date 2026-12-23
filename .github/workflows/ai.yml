@@ -1,0 +1,30 @@
+name: ai
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tail
+        run: tail -n 60 errors.txt > tail.txt || echo "нет errors.txt" > tail.txt
+      - name: ask
+        env:
+          KEY: ${{ secrets.VENICE_API_KEY }}
+        run: |
+          jq -n --arg t "$(cat tail.txt)" \
+            '{model:"venice-uncensored",messages:[{role:"system",content:"Ты Kotlin и Gradle инженер. По логу сборки выдай точные правки: файл, строка, чем заменить. Без вступлений."},{role:"user",content:$t}]}' > req.json
+          curl -sS https://api.venice.ai/api/v1/chat/completions \
+            -H "Authorization: Bearer $KEY" \
+            -H "Content-Type: application/json" \
+            --data @req.json > resp.json
+          jq -r '.choices[0].message.content // .error.message // "пусто"' resp.json > ai-fix.md
+      - name: save
+        run: |
+          git config user.name bot
+          git config user.email bot@local
+          git add ai-fix.md
+          git commit -m "ai fix" || exit 0
+          git push
