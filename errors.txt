@@ -24,10 +24,10 @@ Daemon will be stopped at the end of the build
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugStartupProfile
-> Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugStartupProfile
 > Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs NO-SOURCE
 > Task :app:stripDebugDebugSymbols NO-SOURCE
 > Task :app:compressDebugAssets
@@ -44,8 +44,6 @@ w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/G
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:32:5 Lateinit is unnecessary: definitely initialized in constructors
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Game.kt:319:29 Parameter 'dt' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MainActivity.kt:46:19 'onBackPressed(): Unit' is deprecated. Deprecated in Java
-w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MapScreen.kt:45:17 Variable 'k' is never used
-w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/MapScreen.kt:60:21 Variable 'nx' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Menu.kt:22:13 Variable 'c' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/Progress.kt:130:19 Parameter 'kind' is never used
 w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/SfxWatch.kt:29:23 Parameter 'dt' is never used
@@ -60,8 +58,8 @@ w: file:///home/runner/work/penance/penance/app/src/main/java/dev/veil/penance/W
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798048811170.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798049021952.json
 
-BUILD SUCCESSFUL in 32s
+BUILD SUCCESSFUL in 30s
 36 actionable tasks: 36 executed
 exit=0
