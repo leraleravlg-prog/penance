@@ -427,9 +427,9 @@ class Game(private val ctx: Context, val r: Renderer) {
     }
 
     private fun treeScreen() {
-        r.rect(r.c, 0f, 0f, r.c.width.toFloat(), r.c.height.toFloat(), 0xF205070C.toInt())
-        r.text("ДЕРЕВО", r.c.width / 2f, 40f, 1.6f, 0xFFD8C6A0.toInt(), 1)
-        r.text("ХРОМ ${prog.chrome}", r.c.width - 12f, 40f, 0.9f, 0xFFC08A3A.toInt(), 2)
+        r.rect(r.c, 0f, 0f, VW, VH, 0xF205070C.toInt())
+        r.text("ДЕРЕВО", VW / 2f, 40f, 1.6f, 0xFFD8C6A0.toInt(), 1)
+        r.text("ХРОМ ${prog.chrome}", VW - 12f, 40f, 0.9f, 0xFFC08A3A.toInt(), 2)
         var y = 70f
         for (n in PTree.all) {
             val lv = prog.lvl(n.id)
@@ -438,13 +438,13 @@ class Game(private val ctx: Context, val r: Renderer) {
             r.text(n.desc, 20f, y + 12f, 0.68f, 0xFF6E6455.toInt(), 0)
             y += 34f
         }
-        r.text("ACT — купить, PARRY — назад", r.c.width / 2f, r.c.height - 24f, 0.8f, 0xFF6E6455.toInt(), 1)
+        r.text("ACT — купить, PARRY — назад", VW / 2f, VH - 24f, 0.8f, 0xFF6E6455.toInt(), 1)
     }
 
     private fun forgeScreen() {
-        r.rect(r.c, 0f, 0f, r.c.width.toFloat(), r.c.height.toFloat(), 0xF205070C.toInt())
-        r.text("КУЗНЯ", r.c.width / 2f, 40f, 1.6f, 0xFFD8C6A0.toInt(), 1)
-        r.text("ХРОМ ${prog.chrome}", r.c.width - 12f, 40f, 0.9f, 0xFFC08A3A.toInt(), 2)
+        r.rect(r.c, 0f, 0f, VW, VH, 0xF205070C.toInt())
+        r.text("КУЗНЯ", VW / 2f, 40f, 1.6f, 0xFFD8C6A0.toInt(), 1)
+        r.text("ХРОМ ${prog.chrome}", VW - 12f, 40f, 0.9f, 0xFFC08A3A.toInt(), 2)
         var y = 76f
         for (w in Arsenal.all) {
             val st = prog.wst(w.id)
@@ -454,31 +454,31 @@ class Game(private val ctx: Context, val r: Renderer) {
             if (st < 3) r.text("переплав: $cost", 20f, y + 12f, 0.7f, 0xFF6E6455.toInt(), 0)
             y += 40f
         }
-        r.text("ACT — ковать, PARRY — назад", r.c.width / 2f, r.c.height - 24f, 0.8f, 0xFF6E6455.toInt(), 1)
+        r.text("ACT — ковать, PARRY — назад", VW / 2f, VH - 24f, 0.8f, 0xFF6E6455.toInt(), 1)
     }
 
     private fun codexScreen() {
-        r.rect(r.c, 0f, 0f, r.c.width.toFloat(), r.c.height.toFloat(), 0xF205070C.toInt())
-        r.text(if (codexTab == 0) "КОДЕКС" else "ДОСЬЕ", r.c.width / 2f, 36f, 1.4f, 0xFFD8C6A0.toInt(), 1)
+        r.rect(r.c, 0f, 0f, VW, VH, 0xF205070C.toInt())
+        r.text(if (codexTab == 0) "КОДЕКС" else "ДОСЬЕ", VW / 2f, 36f, 1.4f, 0xFFD8C6A0.toInt(), 1)
         var y = 62f
         if (codexTab == 0) {
             for (e in Lore.entries) {
-                if (y > r.c.height - 40f) break
+                if (y > VH - 40f) break
                 r.text(e.first, 16f, y, 0.8f, 0xFFC08A3A.toInt(), 0)
                 for (ln in e.second.split("\n")) {
                     y += 11f
-                    if (y > r.c.height - 40f) break
+                    if (y > VH - 40f) break
                     r.text(ln, 16f, y, 0.66f, 0xFF8A8070.toInt(), 0)
                 }
                 y += 18f
             }
         } else {
             for (a in Cast.all) {
-                if (y > r.c.height - 40f) break
+                if (y > VH - 40f) break
                 r.text(a.name + " — " + a.role, 16f, y, 0.78f, 0xFFC08A3A.toInt(), 0)
                 y += 12f
                 for (ln in a.bio.split("\n")) {
-                    if (y > r.c.height - 40f) break
+                    if (y > VH - 40f) break
                     r.text(ln, 16f, y, 0.64f, 0xFF8A8070.toInt(), 0)
                     y += 10f
                 }
@@ -486,6 +486,6 @@ class Game(private val ctx: Context, val r: Renderer) {
                 y += 20f
             }
         }
-        r.text("ACT — назад", r.c.width / 2f, r.c.height - 22f, 0.8f, 0xFF6E6455.toInt(), 1)
+        r.text("ACT — назад", VW / 2f, VH - 22f, 0.8f, 0xFF6E6455.toInt(), 1)
     }
 }
