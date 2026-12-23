@@ -368,18 +368,20 @@ class Game(private val ctx: Context, val r: Renderer) {
     // ---------- отрисовка ----------
     fun draw() {
         r.c.drawColor(0xFF05070C.toInt())
+        r.begin()
 
         when (state) {
             S.TITLE -> {
-                sprite("menu_bg", r.c.width / 2f, r.c.height.toFloat(), r.c.width.toFloat(), r.c.height.toFloat())
+                sprite("menu_bg", VW / 2f, VH.toFloat(), VW, VH)
                 menu.draw()
+                r.end()
                 return
             }
-            S.MENU -> { menu.draw(); return }
-            S.MAP -> { map.draw(); return }
-            S.TREE -> { treeScreen(); return }
-            S.FORGE -> { forgeScreen(); return }
-            S.CODEX -> { codexScreen(); return }
+            S.MENU -> { menu.draw(); r.end(); return }
+            S.MAP -> { map.draw(); r.end(); return }
+            S.TREE -> { treeScreen(); r.end(); return }
+            S.FORGE -> { forgeScreen(); r.end(); return }
+            S.CODEX -> { codexScreen(); r.end(); return }
             S.DIALOG -> {}
             else -> {}
         }
@@ -388,13 +390,15 @@ class Game(private val ctx: Context, val r: Renderer) {
         drawActors()
         world.drawFx(fx)
         ui.draw()
-        if (verdictT > 0f) r.text("МЕТКА", verdictX, verdictY - 20f, 0.8f, 0xFFC08A3A.toInt(), 1)
+        if (verdictT > 0f) r.text("МЕТКА", verdictX, verdictY - 20f, 0.9f, 0xFFC08A3A.toInt(), 1)
 
         if (state == S.DEAD) {
-            r.rect(r.c, 0f, 0f, r.c.width.toFloat(), r.c.height.toFloat(), 0xB005070C.toInt())
-            r.text("ИСПОВЕДЬ ОБОРВАНА", r.c.width / 2f, r.c.height * 0.45f, 1.8f, 0xFFB03A3A.toInt(), 1)
-            if (timer > 1.2f) r.text("ACT — встать", r.c.width / 2f, r.c.height * 0.55f, 1f, 0xFFD8C6A0.toInt(), 1)
+            r.rect(r.c, 0f, 0f, VW, VH, 0xB005070C.toInt())
+            r.text("ИСПОВЕДЬ ОБОРВАНА", VW / 2f, VH * 0.45f, 2f, 0xFFB03A3A.toInt(), 1)
+            if (timer > 1.2f) r.text("ACT — встать", VW / 2f, VH * 0.55f, 1.2f, 0xFFD8C6A0.toInt(), 1)
         }
+
+        r.end()
     }
 
     private fun drawActors() {
