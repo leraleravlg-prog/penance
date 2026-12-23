@@ -20,12 +20,12 @@ class Menu(private val g: Game) {
 
     fun tap(x: Float, y: Float) {
         val c = g.r.c
-        val top = 120f
-        val step = 34f
+        val top = 146f
+        val step = 40f
         val list = items()
         for (i in 0 until list.size) {
             val yy = top + i * step - scroll
-            if (y > yy - 16f && y < yy + 16f && x > c.width * 0.2f && x < c.width * 0.8f) {
+            if (y > yy - 19f && y < yy + 19f && x > 60f && x < 420f) {
                 idx = i
                 pick()
                 return
@@ -72,26 +72,28 @@ class Menu(private val g: Game) {
     fun draw() {
         val r = g.r
         val c = r.c
-        r.rect(c, 0f, 0f, c.width.toFloat(), c.height.toFloat(), 0xE605070C.toInt())
-        r.rect(c, c.width * 0.14f, 60f, c.width * 0.72f, c.height - 120f, 0x22000000)
-        r.frame(c, c.width * 0.14f, 60f, c.width * 0.72f, c.height - 120f, 0xFF7A5A2E.toInt())
+        r.rect(c, 0f, 0f, VW, VH, 0xE605070C.toInt())
+        r.rect(c, 62f, 54f, 356f, VH - 108f, 0x22000000)
+        r.frame(c, 62f, 54f, 356f, VH - 108f, 0xFF7A5A2E.toInt())
 
-        val head = if (settingsMode) "НАСТРОЙКИ" else if (g.state == S.TITLE) "PENANCE FIRMWARE" else "ПАУЗА"
-        r.text(head, c.width / 2f, 92f, 2f, 0xFFD8C6A0.toInt(), 1)
+        val head = if (settingsMode) "НАСТРОЙКИ"
+        else if (g.state == S.TITLE) "PENANCE FIRMWARE" else "ПАУЗА"
+        r.text(head, VW / 2f, 100f, 2.4f, 0xFFD8C6A0.toInt(), 1)
 
         val list = items()
-        val top = 130f
+        val top = 146f
         for (i in list.indices) {
-            val yy = top + i * 34f - scroll
-            if (yy < 110f || yy > c.height - 50f) continue
+            val yy = top + i * 40f - scroll
+            if (yy < 118f || yy > VH - 46f) continue
             val on = i == idx
-            if (on) r.rect(c, c.width * 0.2f, yy - 15f, c.width * 0.6f, 30f, 0x33C08A3A)
-            r.text(list[i], c.width / 2f, yy, 1.15f, if (on) 0xFFFFD98A.toInt() else 0xFF9C8E74.toInt(), 1)
-            if (on) r.text("›", c.width * 0.2f - 14f, yy, 1.2f, 0xFFC08A3A.toInt(), 1)
+            if (on) r.rect(c, 74f, yy - 18f, 332f, 36f, 0x33C08A3A)
+            r.text(list[i], VW / 2f, yy, 1.5f,
+                if (on) 0xFFFFD98A.toInt() else 0xFF9C8E74.toInt(), 1)
+            if (on) r.text("›", 88f, yy, 1.5f, 0xFFC08A3A.toInt(), 1)
         }
 
         if (settingsMode) {
-            r.text("значение меняется нажатием", c.width / 2f, c.height - 74f, 0.9f, 0xFF6E6455.toInt(), 1)
+            r.text("нажатие меняет значение", VW / 2f, VH - 62f, 1f, 0xFF6E6455.toInt(), 1)
         }
     }
 }
