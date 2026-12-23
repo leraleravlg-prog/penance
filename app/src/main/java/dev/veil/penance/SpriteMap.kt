@@ -134,7 +134,7 @@ object SpriteMap {
         "a_dash", "a_spin", "a_pound", "a_pull", "a_blink", "a_exec",
         "a_fan", "a_combo", "a_guard", "a_parity",
         "rel_reg", "rel_mute", "rel_key", "rel_oc",
-        "end_mince", "end_mute", "end_void", "end_mirror", "end_thirteen"
+        "end_mince", "end_mute", "end_void", "end_mirror", "end_thirteen""btn_atk", "btn_parry", "btn_dash", "btn_jump", "btn_act", "btn_map", "btn_pause", "stick_base",
     )
 
     private val hints: Map<String, List<String>> = mapOf(
