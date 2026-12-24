@@ -1,0 +1,6 @@
+scripts/player.gd
+main.tscn
+export_presets.cfg
+.gitignore
+.github/workflows/export-web.yml
+.github/workflows/export-android.yml
